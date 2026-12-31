@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const findingTypes = [
+export const FINDING_TYPES = [
   "gps", "device", "id_card", "phone", "id_number", "credit_card",
   "email", "social_handle", "boarding_pass", "qr_code", "barcode",
   "passport", "document", "house_number", "street_sign", "package_label",
@@ -25,7 +25,7 @@ const settingsSchema = new mongoose.Schema(
     },
     skipTypes: [{
       type: String,
-      enum: findingTypes,
+      enum: FINDING_TYPES,
     }],
   },
   { timestamps: true }
