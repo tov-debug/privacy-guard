@@ -1,4 +1,4 @@
-import Settings from "../models/Settings.js";
+import Settings, { FINDING_TYPES } from "../models/Settings.js";
 import { isDBConnected } from "../config/db.js";
 
 export const DEFAULT_SETTINGS = {
@@ -6,13 +6,7 @@ export const DEFAULT_SETTINGS = {
   skipTypes: [],
 };
 
-const findingTypes = new Set([
-  "gps", "device", "id_card", "phone", "id_number", "credit_card",
-  "email", "social_handle", "boarding_pass", "qr_code", "barcode",
-  "passport", "document", "house_number", "street_sign", "package_label",
-  "landmark", "address", "license_plate", "school", "screen", "face",
-  "person", "other",
-]);
+const findingTypes = new Set(FINDING_TYPES);
 
 function getClientId(req) {
   const value = req.get("X-Anonymous-Client-ID");
